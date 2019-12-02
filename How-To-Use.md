@@ -63,7 +63,7 @@ Forward slash can be combined with ranges to specify step values. For example, `
   
   
 ## Allowed Metric Values
-Now you have a basic understanding as to the different value types available, we'll now go over what types each individual metric will allow. Each metric (minute, hour, day of week etc) has different limitations, for instance when specifying an Hour value youre limited to integers between 0 and 23, however for minutes you can go from 0 to 59.
+Now you have a basic understanding as to the different value types available, we'll now go over what types each individual metric will allow. Each metric (minute, hour, day of week etc) has different limitations, for instance when specifying an Hour value you're limited to integers between 0 and 23, however for minutes you can go from 0 to 59.
   
 #### Milliseconds
 Milliseconds must be:
