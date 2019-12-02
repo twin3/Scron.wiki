@@ -16,7 +16,7 @@ We understand some people learn by doing over reading, if you're one of those pe
 ## Writing a formula
 If you've ever used Cron on a unix system then the following will be a breeze, if not, don't panic - it's still just as easy to pick up. The formula is made up of a collection of values, each of which descibe a certain time metric (seconds, hours, day of the month etc), with each value being seperated by a space.
 
-If we focus purely on milliseconds for a moment, I can use `14` to indicate to run on every 14th millisecond, likewise I can say `14-23` in order to run on every 14th, 15th, 16th, 17th, 18th, 19th, 20th, 21st, 22nd and 23rd millisecond. I can use `*` to tell Scron to run on all milliseconds, or I can specify a collection of values using the comma character such as `2-5,8,100,101` in order to run on every 2nd, 3rd, 4th, 5th, 8th, 100th and 101st millisecond.
+If we focus purely on milliseconds for a moment, I can use `14` to indicate to run on every 14th millisecond, likewise I can say `14-23` in order to run on every 14th, 15th, 16th, 17th, 18th, 19th, 20th, 21st, 22nd and 23rd millisecond. I can use `*` to tell Scron to run every millisecond, or I can specify a collection of values using the comma character such as `2-5,8,100,101` in order to run on every 2nd, 3rd, 4th, 5th, 8th, 100th and 101st millisecond.
 
 The above rules can mostly be applied to each time metric within their individual bounderies, for instance I can't specify the 101st minute as there isn't one, but I can specify the 59th.
 
@@ -45,7 +45,7 @@ The following are the values you will be able to use within your formula, if it 
 Integer values are the most commonly used character within a Scron. You will use numeric values to describe the time of day or week numbers or start dates, as and where necessary.
   
 #### Asterisk (*) 
-The asterisk (*) character is used to describe a "all of this metric that are allowed within the constraints of the other metrics" - so if we * the minute metric it will attempt to produce a schedule that runs regardless of what the minute is, if we specify an hour though, lets say 15, then the minutes will be constrained to only when the hour is 15.
+The asterisk (*) character is used to describe a "every of this metric that are allowed within the constraints of the other metrics" - so if we * the minute metric it will attempt to produce a schedule that runs regardless of what the minute is, if we specify an hour though, lets say 15, then the minutes will be constrained to only when the hour is 15.
   
 #### Comma (,)
 Used to provide multiple values, for instance if you want to run a schedule at 5, 20 and 35 minutes past an hour you could supply `5,20,35` for the minute parameter.
@@ -68,35 +68,35 @@ Now you have a basic understanding as to the different value types available, we
 #### Milliseconds
 Milliseconds must be:
 - A single integer within the range of 0-999.
-- A * to indicate 'all milliseconds'.
+- A * to indicate 'every millisecond'.
 - A specific range, eg: `13-400` to indicate all milliseconds within (and including) the given range.
 - Any collection of the above using a comma (,) character to seperate.
   
 #### Seconds
 Seconds must be:
 - A single integer within the range of 0-59.
-- A * to indicate 'all seconds'.
+- A * to indicate 'every second'.
 - A specific range, eg: `10-15` to indicate all seconds within (and including) the given range.
 - Any collection of the above using a comma (,) character to seperate.
   
 #### Minutes
 Minutes must be:
 - A single integer within the range of 0-59.
-- A * to indicate 'all minutes'.
+- A * to indicate 'every minute'.
 - A specific range, eg: `0-20` to indicate all minutes within (and including) the given range.
 - Any collection of the above using a comma (,) character to seperate.
   
 #### Hour
 Hours are expressed in 24 hour format where 0 is midnight (the beginning of a new day) and 23 is 11pm. Hours must be:
 - A single integer within the range of 0-23.
-- A * to indicate 'all hours'.
+- A * to indicate 'every hour'.
 - A specific range, eg: `4-8` to indicate all hours within (and including) the given range.
 - Any collection of the above using a comma (,) character to seperate.
   
 #### Day of the Month
 Some days of the month will not work for certain months, for instance if you set 31 for all months then some months will be skipped due to them not having a 31st date. Day of month must be:
 - A single integer within the range of 1-31.
-- A * to indicate 'all days of the month'.
+- A * to indicate 'every day of the month'.
 - A specific range, eg: `2-15` to indicate all days within (and including) the given range.
 - An "L" to indicate the Last day of the month
 - A collection of the above using a comma (,) character to seperate.
@@ -106,7 +106,7 @@ Months are expressed using integers, where 1 is January and 12 is December or a 
 - A single integer within the range of 1-12.
 - A case-insensitive string of: January | February | March | April | May | June | July | August | September | October | November | December.
 - A case-insensitive string of: Jan | Feb | Mar | Apr | May | Jun | July | Aug | Sep | Oct | Nov | Dec.
-- A * to indicate all months.
+- A * to indicate every month.
 - A specified range of months, eg: `3-7` to describe months: March, April, May, June and July.
 - A collection of the above using a comma (,) character to seperate.
   
@@ -115,13 +115,13 @@ Days of the week are expressed using integers where 0 indicates a Sunday, 1 is M
 - A single integer within the range of 0-6.
 - A case-insensitive string of: Sunday | Monday | Tuesday | Wednesday | Thursday | Friday | Saturday.
 - A case-insensitive string of: Sun | Mon | Tue | Wed | Thu | Fri | Sat | Sun.
-- A * to indicate all days of the week.
+- A * to indicate every day of the week.
 - A specified range of days, eg: `3-6`.
 - An integer or string (listed above) with an appended (with no space) "L" to indicate the last of this day within the month, for instance `4L` would express the last Thursday of the month, and `SunL` would express the last Sunday of the month.
 - A collection of the above using a comma (,) character to seperate.
   
 #### Start/End Date
-Both dates if specified must be 8 characters in length within the format of `ddmmyyyy` where **dd** indicates the date (dates less than 10 must be padded with a 0, example: 04), **mm** indicates the month (01 being January, 12 being December), and **yyyy** being a full year (example; 2019). The only other value accepted in the start/end date parameters are * to indicate 'all' start/end date - meaning it will start immediately and never end. If no start/end date are provided it will also be assumed to start immediately and never end. End date MUST be after the start date.
+Both dates if specified must be 8 characters in length within the format of `ddmmyyyy` where **dd** indicates the date (dates less than 10 must be padded with a 0, example: 04), **mm** indicates the month (01 being January, 12 being December), and **yyyy** being a full year (example; 2019). The only other value accepted in the start/end date parameters are * to indicate 'every' start/end date - meaning it will start immediately and never end. If no start/end date are provided it will also be assumed to start immediately and never end. End date MUST be after the start date.
   
 #### End Date/ Max Run
 The End Date parameter can also double as a Max Run value, this will allow your schedule to be ran X amount of time before cancelling. This value must be an integer value between 1 and 1000000 and should be used in place of the End Date - both values are not allowed. Using the Max Run value **requires** a Start Date to be provided, without a start date the formula will not be accepted.
@@ -137,8 +137,8 @@ Lets start by understanding what each metric is being described as:
 - Seconds are at 0
 - Minutes are at 0
 - Hours are at 0
-- Day of the month are set to all
-- Months are set to all
+- Day of the month are set to every
+- Months are set to every
 - Day of the week is 1 (so Monday)
 - Start date is 01042018 (so April 1st 2018)
 - End date is never ending
