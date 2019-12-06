@@ -18,4 +18,4 @@ console.log(s.nextRun());
 ```
   
 ### Problems
-Should you experience any issues whilst using the library please raise a new [Github Issue](https://github.com/twin3/Scron/issues) and someone from here or over there will hopefully come to the rescue. Alternatively if you're interesting in helping out we would always encourage you to attempt to resolve the issue yourself and share your findings!
+Should you experience any issues whilst using the library please raise a new [Github Issue](https://github.com/twin3/Scron/issues) and someone from here or over there will hopefully come to the rescue. Alternatively if you're interested in helping out we would always encourage you to attempt to resolve the issue yourself and share your findings!
