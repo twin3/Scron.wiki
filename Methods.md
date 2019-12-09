@@ -55,6 +55,56 @@ console.log(nr ? nr.toUTCString() : "No Schedule Found");
 // Mon, 06 May 2019 09:30:00 GMT
 ```
   
+### run({ callbackFunc({ state, run(), error?}), synchronous, startDate })
+The run() function can be used after a Scron formula has been specified in order to run the scron live in the JS. Each time the Scron works out it must be run, it will fire off the callbackFunc specified in the parameters passing back the current state of the Scron, a callback function for use which sncronous is `true` and an error string which may or may not be there depending if an error occured.
+- **callbackFunc** - Defines the function that will be called once a Scrons next run time is reached. The callbackFunc will return three possible parameters as follows:
+  - **state** - This will be either `Running`, `Finished` or `Error`.
+  - **run** - This will be `null` if the `synchronous` option is `false`, otherwise it will be a function that can be used to trigger the next run of the scron. If `synchronous` is `true` scron will call the callbackFunc() and wait for the run() function to be called before continuing with the next run.
+  - **error** - This will only be available if an error has occured and will hold a user-friendly string value representing the issue.
+- **synchronous** - This option must be either `true` or `false`. The default (if nothing is supplied) is for Scron to run asynchronously. If Scron is run Synchronously it will provide a run() function in the callbackFunc which must be run in order for the next scheduled time to be triggered, otherwise Scron will simply sit waiting. This is useful if you need to run a large amount of code and you want Scron to not trigger another run until you're finished processing. Running Asynchronously will cause Scron to fire the callback then instantly work out the next run, it won't wait until you've done whatever you need to do in your callback. The Async option is useful if you're not looking to run a huge amount of code and don't want to risk missing a schedule hit.
+- **startDate** - This will allow you to start the Scron running but not actually begin processing until a particular date and time. This field should be a Javascript Date object or a ticks value.
+  
+Example for the run() function:
+```
+
+// Create a Scron that will run (as output using the Scron.ToString() function:) "Runs from Sunday 1st December 2019 on the 23rd hour, on the 42nd and 43rd minute, every second, until the end of time."
+const scron = new Scron("0 * 42-43 23 * * * 01122019");
+
+// Setup the run callback function which will begin our process.
+scron.run({
+    callback:({ state, run, error }) => {
+        switch(state){
+            case scron.RunStates.Error:
+                
+                // Errored
+                console.log("Run into an error - had to stop");
+                error && console.log(error);
+                break;
+
+            case scron.RunStates.Finished:
+
+                // Finished running this Scron
+                console.log("No more run times are available with this scron. If you need it to run forever try not specifying an end date or max run amount!");
+                break;
+
+            default:
+                
+                // Otherwise we'll be running (Scron.RunStates.Running)
+                console.log(">> This is where our run code would go...", `Time is: ${Scron.toDateFormat(new Date(), "dddd dd MMMM yyyy HH:mm:ss:fff")}`);
+                    
+                // When we're done - we can recall the run process. Depending how long we take in this function
+                // and depending on how our Scron is setup we may skip a run or 2 if we're running syncronously
+                // (if we're running asynchronously then the run() will be null so won't be called)
+                !!run && run();
+                
+
+        }
+    },
+    synchronous:false, // <- We're running Asynchronously in this example
+    startDate:new Date().getTime()+30000 // <- Start 30 seconds from now
+})
+```
+  
 ### toDateFormat(dateObj, formatString)
 Static function to return a nicely formatted date string based on the date object passed through and the format style you provide. As a formatString example, you could provide "dddd MM yyyy HH:mm:ss" to format the dateObj date into a string like: "Monday 01 2019 23:14:56". The following lists all available format string options:
 - **dddd**  - Full day string, example "Monday"
